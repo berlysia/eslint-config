@@ -31,7 +31,7 @@
     "projtest:jsproj": "pnpm --filter jsproject run --recursive lint",
     "projtest": "$npm_execpath run build && $npm_execpath run projtest:jsproj && $npm_execpath run projtest:tsproj && $npm_execpath run projtest:oxproj",
     "ci": "$npm_execpath run build && $npm_execpath run nostub:lint && $npm_execpath run nostub:test && $npm_execpath run projtest:jsproj && $npm_execpath run projtest:tsproj && $npm_execpath run projtest:oxproj",
-    "prepare": "git config --local core.hooksPath .githooks && echo 'githooks installed' || echo 'githooks install failed'",
+    "prepare": "git config --local --unset-all core.hooksPath || exit 0",
     "release": "$npm_execpath run ci && bumpp",
     "publish": "$npm_execpath publish --access public",
     "publish:beta": "$npm_execpath publish --access public --tag beta",
@@ -140,7 +140,6 @@
     "eslint-find-rules": "5.0.0",
     "gh-pages": "6.3.0",
     "jest": "30.5.2",
-    "lint-staged": "17.6.2",
     "oxfmt": "0.82.0",
     "oxlint": "1.85.0",
     "terminal-link": "5.0.0",
@@ -148,15 +147,6 @@
     "tsup": "8.5.1",
     "tsx": "4.23.15",
     "typescript": "5.9.3"
-  },
-  "lint-staged": {
-    "*.{js,ts}": [
-      "eslint --fix",
-      "oxfmt"
-    ],
-    "*.{json,md}": [
-      "oxfmt"
-    ]
   },
   "packageManager": "pnpm@10.34.9",
   "peerDependencies": {
