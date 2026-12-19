@@ -3,6 +3,11 @@
   "ignoreDeps": ["eslint-config-flat-gitignore"],
   "packageRules": [
     {
+      "description": "berlysia/renovate-config leaves .github/workflows/claude.yml to the gh-infra delivery in berlysia/dotfiles. This repository's claude.yml is its own and is not delivered, so keep updating it here.",
+      "matchFileNames": [".github/workflows/claude.yml"],
+      "enabled": true
+    },
+    {
       "description": "typescript-eslint needs the JavaScript API of typescript, which TypeScript 7 no longer ships. tests/oxproject stays on TypeScript 7 to cover the oxlint path.",
       "matchPackageNames": ["typescript"],
       "matchFileNames": ["package.json", "tests/tsproject/package.json"],
