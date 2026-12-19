@@ -13,17 +13,17 @@
     "stub": "tsup 'src/**' --format esm",
     "dev": "tsup 'src/**' --format esm,cjs --watch & config-inspector",
     "clean": "node -e 'fs.rmSync(\"dist\", {recursive:true, force:true})'",
-    "lint": "$npm_execpath run clean && $npm_execpath run stub && $npm_execpath run lint:eslint && $npm_execpath run lint:prettier && $npm_execpath run lint:verify-plugins && $npm_execpath run lint:oxlint-rules",
-    "nostub:lint": "$npm_execpath run lint:eslint && $npm_execpath run lint:prettier && $npm_execpath run lint:verify-plugins && $npm_execpath run lint:oxlint-rules",
+    "lint": "$npm_execpath run clean && $npm_execpath run stub && $npm_execpath run lint:eslint && $npm_execpath run lint:format && $npm_execpath run lint:verify-plugins && $npm_execpath run lint:oxlint-rules",
+    "nostub:lint": "$npm_execpath run lint:eslint && $npm_execpath run lint:format && $npm_execpath run lint:verify-plugins && $npm_execpath run lint:oxlint-rules",
     "lint:eslint": "eslint './**/*.{js,ts}'",
-    "lint:prettier": "prettier . --check",
+    "lint:format": "oxfmt --check",
     "lint:verify-plugins": "tsx ./scripts/verify/index.ts",
     "lint:type": "tsc",
-    "fix": "$npm_execpath run clean && $npm_execpath run stub && $npm_execpath run fix:oxlint-rules && $npm_execpath run fix:eslint && $npm_execpath run fix:prettier && $npm_execpath run fix:verify-plugins",
+    "fix": "$npm_execpath run clean && $npm_execpath run stub && $npm_execpath run fix:oxlint-rules && $npm_execpath run fix:eslint && $npm_execpath run fix:format && $npm_execpath run fix:verify-plugins",
     "fix:eslint": "$npm_execpath run lint:eslint --fix",
-    "fix:prettier": "prettier . --write",
+    "fix:format": "oxfmt",
     "fix:verify-plugins": "tsx ./scripts/verify/index.ts --fix",
-    "format": "prettier '*.{json,md}'",
+    "format": "oxfmt",
     "test:prettier": "eslint-config-prettier src/index.ts",
     "test": "$npm_execpath run clean && $npm_execpath run stub && $npm_execpath run test:prettier",
     "nostub:test": "$npm_execpath run test:prettier && $npm_execpath run test:interop",
@@ -31,7 +31,7 @@
     "projtest:jsproj": "pnpm --filter jsproject run --recursive lint",
     "projtest": "$npm_execpath run build && $npm_execpath run projtest:jsproj && $npm_execpath run projtest:tsproj && $npm_execpath run projtest:oxproj",
     "ci": "$npm_execpath run build && $npm_execpath run nostub:lint && $npm_execpath run nostub:test && $npm_execpath run projtest:jsproj && $npm_execpath run projtest:tsproj && $npm_execpath run projtest:oxproj",
-    "prepare": "git config --local core.hooksPath .githooks && echo 'githooks installed' || echo 'githooks install failed'",
+    "prepare": "git config --local --unset-all core.hooksPath || exit 0",
     "release": "$npm_execpath run ci && bumpp",
     "publish": "$npm_execpath publish --access public",
     "publish:beta": "$npm_execpath publish --access public --tag beta",
@@ -140,23 +140,13 @@
     "eslint-find-rules": "5.0.0",
     "gh-pages": "6.3.0",
     "jest": "30.5.2",
-    "lint-staged": "17.6.2",
+    "oxfmt": "0.82.0",
     "oxlint": "1.85.0",
-    "prettier": "3.9.10",
     "terminal-link": "5.0.0",
     "ts-morph": "28.0.0",
     "tsup": "8.5.1",
     "tsx": "4.23.15",
     "typescript": "5.9.3"
-  },
-  "lint-staged": {
-    "*.{js,ts}": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "*.{json,md}": [
-      "prettier --write"
-    ]
   },
   "packageManager": "pnpm@10.34.9",
   "peerDependencies": {

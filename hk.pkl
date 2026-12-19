@@ -1,0 +1,19 @@
+// Git hooks run by hk (https://hk.jdx.dev). This repository's own
+// configuration, not the one berlysia/dotfiles delivers: this package lints
+// itself with ESLint (its own config, built into dist/ by `pnpm run stub`),
+// then formats with oxfmt.
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+steps {
+  ["eslint"] {
+    glob = List("**/*.js", "**/*.ts")
+    exclude = List("dist/**", "tests/**")
+    check = "pnpm exec eslint {{files}}"
+    fix = "pnpm exec eslint --fix {{files}}"
+  }
+  ["oxfmt"] = (Builtins.oxfmt) {
+    prefix = List("pnpm", "exec")
+    depends = List("eslint")
+  }
+}
